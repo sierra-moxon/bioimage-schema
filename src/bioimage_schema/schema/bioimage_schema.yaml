@@ -19,7 +19,6 @@ imports:
 classes:
   Image:
     description: An image file
-    is_a: sdo:MediaObject
     slots:
       - file_format
 
