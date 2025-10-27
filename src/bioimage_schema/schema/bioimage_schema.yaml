@@ -1,0 +1,42 @@
+id: https://example.org/bioimage_schema
+title: Really basic LinkML model for demoing purposes
+name: bioimage_schema
+license: https://creativecommons.org/publicdomain/zero/1.0/
+version: 0.0.1
+
+prefixes:
+ linkml: https://w3id.org/linkml/
+ sdo: https://schema.org/
+ ex: https://example.org/bioimage_schema/
+
+default_prefix: ex
+default_curi_maps:
+ - semweb_context
+
+imports:
+ - linkml:types
+
+classes:
+  Image:
+    description: An image file
+    is_a: sdo:MediaObject
+    slots:
+      - file_format
+
+slots:
+    file_format:
+        description: The file format of the image
+        range: FileFormatEnum
+
+enums:
+    FileFormatEnum:
+        description: Enumeration of common image file formats
+        permissible_values:
+          PNG:
+              description: Portable Network Graphics
+          JPEG:
+              description: Joint Photographic Experts Group
+          TIFF:
+              description: Tagged Image File Format
+          BMP:
+              description: Bitmap Image File
